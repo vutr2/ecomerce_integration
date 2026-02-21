@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
+import { useRouter } from 'next/navigation';
 
 const FEATURES = [
   {
@@ -152,6 +153,7 @@ function FadeUp({ children, delay = 0, className = '' }) {
 }
 
 export default function SellwiseLanding() {
+  const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -192,10 +194,16 @@ export default function SellwiseLanding() {
             ))}
           </div>
           <div className="hidden md:flex items-center gap-3">
-            <button className="text-sm text-gray-600 hover:text-gray-900 px-4 py-2 transition-colors">
+            <button
+              onClick={() => router.push('/login')}
+              className="text-sm text-gray-600 hover:text-gray-900 px-4 py-2 transition-colors"
+            >
               Đăng nhập
             </button>
-            <button className="text-sm font-semibold bg-blue-600 text-white px-5 py-2.5 rounded-xl hover:bg-blue-700 transition-colors">
+            <button
+              onClick={() => router.push('/register')}
+              className="text-sm font-semibold bg-blue-600 text-white px-5 py-2.5 rounded-xl hover:bg-blue-700 transition-colors"
+            >
               Dùng thử miễn phí
             </button>
           </div>
@@ -221,7 +229,10 @@ export default function SellwiseLanding() {
                 {label}
               </button>
             ))}
-            <button className="w-full bg-blue-600 text-white text-sm font-semibold py-3 rounded-xl mt-2">
+            <button
+              onClick={() => router.push('/register')}
+              className="w-full bg-blue-600 text-white text-sm font-semibold py-3 rounded-xl mt-2"
+            >
               Dùng thử miễn phí
             </button>
           </div>
@@ -274,7 +285,10 @@ export default function SellwiseLanding() {
             className="flex flex-wrap justify-center gap-3 mb-6"
             style={{ opacity: 0, animation: 'fadeUp 0.6s ease 0.4s forwards' }}
           >
-            <button className="bg-blue-600 text-white font-semibold px-8 py-4 rounded-2xl text-base hover:bg-blue-700 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-200">
+            <button
+              onClick={() => router.push('/register')}
+              className="bg-blue-600 text-white font-semibold px-8 py-4 rounded-2xl text-base hover:bg-blue-700 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-200"
+            >
               Dùng thử miễn phí →
             </button>
             <button
@@ -409,7 +423,10 @@ export default function SellwiseLanding() {
                     {FEATURES[3].desc}
                   </p>
                 </div>
-                <button className="md:ml-auto flex-shrink-0 bg-white text-blue-600 font-semibold px-6 py-3 rounded-xl text-sm hover:bg-blue-50 transition-colors">
+                <button
+                  onClick={() => router.push('/register')}
+                  className="md:ml-auto flex-shrink-0 bg-white text-blue-600 font-semibold px-6 py-3 rounded-xl text-sm hover:bg-blue-50 transition-colors"
+                >
                   Kết nối ngay →
                 </button>
               </div>
@@ -510,6 +527,7 @@ export default function SellwiseLanding() {
                     ))}
                   </ul>
                   <button
+                    onClick={() => router.push(plan.name === 'Pro' ? '/contact' : '/register')}
                     className={`w-full py-3.5 rounded-xl text-sm font-semibold transition-all ${plan.highlight ? 'bg-white text-blue-600 hover:bg-blue-50' : 'border border-blue-600 text-blue-600 hover:bg-blue-50'}`}
                   >
                     {plan.cta}
@@ -532,7 +550,10 @@ export default function SellwiseLanding() {
               Hàng ngàn shop Việt Nam đang tiết kiệm thời gian mỗi ngày với
               Sellwise.
             </p>
-            <button className="bg-blue-600 text-white font-semibold px-10 py-4 rounded-2xl text-base hover:bg-blue-500 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-900/40">
+            <button
+              onClick={() => router.push('/register')}
+              className="bg-blue-600 text-white font-semibold px-10 py-4 rounded-2xl text-base hover:bg-blue-500 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-900/40"
+            >
               Bắt đầu miễn phí ngay →
             </button>
             <p className="text-gray-600 text-sm mt-5">Không cần thẻ tín dụng</p>
